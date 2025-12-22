@@ -1,0 +1,50 @@
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Dashboard from './pages/Dashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import Marketplace from './pages/Marketplace';
+import MyProducts from './pages/MyProducts';
+import ProductDetail from './pages/ProductDetail';
+import Cart from './pages/Cart';
+import OrderHistory from './pages/OrderHistory';
+import UserProfile from './pages/UserProfile';
+import EditProfile from './pages/EditProfile';
+import SellersDirectory from './pages/SellersDirectory';
+import Portfolio from './pages/Portfolio';
+
+function App() {
+  return (
+    <Router>
+      <div className="font-sans text-dark">
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/marketplace" element={<Marketplace />} />
+          <Route path="/marketplace/:id" element={<ProductDetail />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/orders" element={<OrderHistory />} />
+          <Route path="/my-products" element={<MyProducts />} />
+          <Route path="/sellers" element={<SellersDirectory />} />
+          <Route path="/profile/:userId" element={<UserProfile />} />
+          <Route path="/profile/edit" element={<EditProfile />} />
+          <Route path="/portfolio" element={<Portfolio />} />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </div>
+    </Router>
+  );
+}
+
+export default App;
